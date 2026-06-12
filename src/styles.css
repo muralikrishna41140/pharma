@@ -150,5 +150,47 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
   }
 }
+
+@utility glass {
+  background: color-mix(in oklab, white 70%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid color-mix(in oklab, white 60%, transparent);
+}
+@utility glass-dark {
+  background: color-mix(in oklab, var(--color-foreground) 8%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid color-mix(in oklab, var(--color-foreground) 10%, transparent);
+}
+@utility bg-gradient-brand { background-image: var(--gradient-brand); }
+@utility bg-gradient-hero  { background-image: var(--gradient-hero); }
+@utility bg-gradient-soft  { background-image: var(--gradient-soft); }
+@utility shadow-soft       { box-shadow: var(--shadow-soft); }
+@utility shadow-elevated   { box-shadow: var(--shadow-elevated); }
+@utility shadow-glow       { box-shadow: var(--shadow-glow); }
+@utility text-gradient-brand {
+  background-image: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@utility animate-float { animation: float-y 6s ease-in-out infinite; }
+
+@keyframes blob {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  33% { transform: translate(30px,-20px) scale(1.05); }
+  66% { transform: translate(-20px,20px) scale(0.95); }
+}
+@utility animate-blob { animation: blob 14s ease-in-out infinite; }

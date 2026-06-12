@@ -54,7 +54,7 @@ function ProductPage() {
           </div>
           <p className="mt-6 text-muted-foreground leading-relaxed">{product.description}</p>
           <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2">
-            {product.benefits.map((b) => (
+            {product.benefits.map((b: string) => (
               <li key={b} className="flex items-center gap-2 text-sm"><BadgeCheck className="h-4 w-4 text-success" /> {b}</li>
             ))}
           </ul>

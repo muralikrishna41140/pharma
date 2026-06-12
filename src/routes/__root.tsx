@@ -80,10 +80,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "MediCare Pharmacy — Your Trusted Healthcare Partner" },
-      { name: "description", content: "Order genuine medicines, premium cosmetics and wellness products from MediCare — licensed pharmacy with 24h delivery." },
-      { property: "og:title", content: "MediCare Pharmacy — Your Trusted Healthcare Partner" },
-      { property: "og:description", content: "Genuine medicines, premium cosmetics and 24h delivery from a licensed pharmacy." },
+      { title: "Together Pharmacy — Your Trusted Healthcare Partner" },
+      {
+        name: "description",
+        content:
+          "Order genuine medicines, premium cosmetics and wellness products from Together Pharmacy — licensed in Dubai with reliable delivery.",
+      },
+      { property: "og:title", content: "Together Pharmacy — Your Trusted Healthcare Partner" },
+      {
+        property: "og:description",
+        content: "Genuine medicines, premium cosmetics and 24h delivery from a licensed pharmacy.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
@@ -95,7 +102,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -125,7 +135,9 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col bg-background">
         <Header />
-        <main className="flex-1"><Outlet /></main>
+        <main className="flex-1">
+          <Outlet />
+        </main>
         <Footer />
       </div>
       <Toaster position="top-right" richColors />

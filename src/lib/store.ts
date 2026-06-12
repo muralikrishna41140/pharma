@@ -25,17 +25,29 @@ export const useStore = create<Store>()(
         set((s) => {
           const existing = s.cart.find((c) => c.product.id === product.id);
           if (existing) {
-            return { cart: s.cart.map((c) => c.product.id === product.id ? { ...c, qty: c.qty + qty } : c) };
+            return {
+              cart: s.cart.map((c) =>
+                c.product.id === product.id ? { ...c, qty: c.qty + qty } : c,
+              ),
+            };
           }
           return { cart: [...s.cart, { product, qty }] };
         }),
       removeFromCart: (id) => set((s) => ({ cart: s.cart.filter((c) => c.product.id !== id) })),
-      updateQty: (id, qty) => set((s) => ({ cart: s.cart.map((c) => c.product.id === id ? { ...c, qty: Math.max(1, qty) } : c) })),
+      updateQty: (id, qty) =>
+        set((s) => ({
+          cart: s.cart.map((c) => (c.product.id === id ? { ...c, qty: Math.max(1, qty) } : c)),
+        })),
       clearCart: () => set({ cart: [] }),
-      toggleWishlist: (id) => set((s) => ({ wishlist: s.wishlist.includes(id) ? s.wishlist.filter((w) => w !== id) : [...s.wishlist, id] })),
+      toggleWishlist: (id) =>
+        set((s) => ({
+          wishlist: s.wishlist.includes(id)
+            ? s.wishlist.filter((w) => w !== id)
+            : [...s.wishlist, id],
+        })),
       cartCount: () => get().cart.reduce((n, c) => n + c.qty, 0),
       cartTotal: () => get().cart.reduce((n, c) => n + c.qty * c.product.price, 0),
     }),
-    { name: "medicare-store" }
-  )
+    { name: "together-pharmacy-store" },
+  ),
 );

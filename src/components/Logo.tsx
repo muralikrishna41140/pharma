@@ -9,8 +9,12 @@ export function Logo({ className = "" }: { className?: string }) {
         <span className="absolute inset-0 rounded-2xl ring-1 ring-white/40" />
       </span>
       <span className="flex flex-col leading-none">
-        <span className="font-display font-extrabold text-lg tracking-tight text-foreground">MediCare</span>
-        <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Pharmacy</span>
+        <span className="font-display font-extrabold text-lg tracking-tight text-foreground">
+          Together
+        </span>
+        <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+          Pharmacy
+        </span>
       </span>
     </Link>
   );
